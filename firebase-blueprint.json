@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A clothing item in the marketplace",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "videoUrl": { "type": "string", "description": "Optional video URL for the product" },
+        "stock": { "type": "integer" },
+        "likesCount": { "type": "integer", "description": "Number of likes" },
+        "showLikes": { "type": "boolean", "description": "Whether to show likes to customers" },
+        "isFutureLaunch": { "type": "boolean" },
+        "launchDate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "category"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A registered customer",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "provenance": { "type": "string", "description": "Where the user came from (referral, organic, etc.)" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role"]
+    },
+    "Waitlist": {
+      "title": "Waitlist",
+      "description": "Entry for a future product launch",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "productId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "productId"]
+    },
+    "Store": {
+      "title": "Store",
+      "description": "A physical store location",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "coordinates": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        }
+      },
+      "required": ["name", "address", "city"]
+    },
+    "Like": {
+      "title": "Like",
+      "description": "A user like on a product",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId"]
+    }
+  },
+  "firestore": {
+    "/products": { "schema": "Product", "description": "Marketplace products" },
+    "/users/{userId}": { "schema": "User", "description": "User profiles" },
+    "/waitlist": { "schema": "Waitlist", "description": "Product waitlist entries" },
+    "/stores": { "schema": "Store", "description": "Physical store locations" },
+    "/likes": { "schema": "Like", "description": "Product likes tracking" }
+  }
+}
